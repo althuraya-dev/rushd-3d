@@ -1,0 +1,727 @@
+/* ================================================================== round 5: product, cards, logos */
+/* hero note: a quiet cream chip so it reads over the skyline */
+.panel[data-panel='0'] .note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 7px 14px 6px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-shadow: none;
+  background: rgba(250, 248, 245, 0.95);
+  box-shadow: 0 0 0 1px rgba(23, 20, 18, 0.06), 0 8px 22px -14px rgba(23, 20, 18, 0.5);
+}
+.panel[data-panel='0'] .note::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+/* ---------------------------------------------------------------- product moment */
+.panel--product .panel__inner {
+  width: min(620px, 44vw);
+}
+.panel--product .title {
+  font-size: clamp(1.8rem, 2.6vw, 2.7rem);
+}
+.panel--product .lede {
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  margin-top: 12px;
+}
+.product {
+  --w: min(100%, 600px, calc((100vh - 430px) * 1.62));
+  width: var(--w);
+  margin-top: 22px;
+}
+.product__stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  cursor: zoom-in;
+  text-align: initial;
+  border-radius: 14px;
+}
+.product.is-app .product__stage {
+  aspect-ratio: auto;
+  height: min(calc(var(--w) * 0.78), calc(100vh - 400px), 520px);
+}
+.mac {
+  position: absolute;
+  top: 0;
+  right: 4%;
+  width: 84%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease), visibility 0.5s;
+}
+.product.is-app .mac {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.97);
+}
+.mac__lid {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 2.1% 2.1% 3%;
+  border-radius: 12px 12px 3px 3px;
+  background: linear-gradient(180deg, #2b2927, #191716);
+  box-shadow: inset 0 0 0 1px #6b665f, inset 0 0 0 2.5px #1a1816, 0 34px 60px -34px rgba(0, 0, 0, 0.75);
+}
+.mac__cam {
+  position: absolute;
+  top: 0.75%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #0b0b0c;
+  box-shadow: 0 0 0 1px #34312e;
+}
+.mac__screen,
+.iphone__screen {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #f7f5f2;
+}
+.mac__screen {
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+}
+.mac__screen img,
+.iphone__screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+.mac__screen img.on,
+.iphone__screen img.on {
+  opacity: 1;
+}
+.mac__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(255, 255, 255, 0) 35%);
+}
+.mac__base {
+  position: relative;
+  display: block;
+  width: 110%;
+  height: 13px;
+  border-radius: 1px 1px 12px 12px / 1px 1px 9px 9px;
+  background: linear-gradient(180deg, #ecebe8 0%, #cfccc7 35%, #a29e98 80%, #7c7873 100%);
+  box-shadow: 0 16px 26px -14px rgba(0, 0, 0, 0.6);
+}
+.mac__notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 15%;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 0 0 7px 7px;
+  background: linear-gradient(180deg, #a8a49e, #c8c5c0);
+}
+.iphone {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 70%;
+  aspect-ratio: 0.486;
+  display: block;
+  padding: 5px;
+  border-radius: 13% / 6.2%;
+  background: #121110;
+  box-shadow: inset 0 0 0 1px #6a655e, inset 0 0 0 3px #1c1a18, 0 26px 44px -22px rgba(0, 0, 0, 0.75);
+}
+.iphone__screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 11% / 5.2%;
+}
+.iphone__island {
+  position: absolute;
+  top: 1.6%;
+  left: 50%;
+  width: 30%;
+  height: 2.6%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #050505;
+}
+.product.is-app .iphone {
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+}
+.product__zoom {
+  position: absolute;
+  top: 10px;
+  right: calc(4% + 10px);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: rgba(250, 248, 245, 0.92);
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.product__stage:hover .product__zoom,
+.product__stage:focus-visible .product__zoom {
+  opacity: 1;
+}
+.product.is-app .product__zoom {
+  right: auto;
+  left: calc(50% + 12px);
+}
+.product__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(250, 248, 245, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(250, 248, 245, 0.18);
+}
+[data-tone='light'] .seg {
+  background: rgba(23, 20, 18, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(23, 20, 18, 0.12);
+}
+.seg button {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  opacity: 0.72;
+  transition: background 0.3s, color 0.3s, opacity 0.3s;
+}
+.seg button.on {
+  opacity: 1;
+  background: var(--cream);
+  color: var(--ink);
+}
+[data-tone='light'] .seg button.on {
+  background: var(--ink);
+  color: var(--cream);
+}
+.product__tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.product__tabs button {
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 10px;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+.product__tabs button::after {
+  content: '';
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transition: transform 0.5s var(--ease);
+}
+.product__tabs button.on {
+  opacity: 1;
+}
+.product__tabs button.on::after {
+  transform: scaleX(1);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(23, 20, 18, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: lb-in 0.35s var(--ease);
+  cursor: zoom-out;
+}
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+}
+.lightbox__fig {
+  margin: 0;
+  max-width: min(1280px, 94vw);
+  cursor: default;
+}
+.lightbox__fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 110px);
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+}
+.lightbox__fig.is-app img {
+  width: auto;
+  max-width: 94vw;
+  border-radius: 28px;
+}
+.lightbox__fig figcaption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(250, 248, 245, 0.9);
+}
+.lightbox__fig figcaption span {
+  color: #ffb27a;
+}
+.lightbox__close {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(250, 248, 245, 0.12);
+}
+.lightbox__close span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 20px;
+  height: 2px;
+  background: var(--cream);
+  transform: rotate(45deg);
+}
+.lightbox__close span + span {
+  transform: rotate(-45deg);
+}
+
+/* money: payment methods */
+.payline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(250, 248, 245, 0.82);
+}
+.paylogos {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(23, 20, 18, 0.08);
+}
+.paylogos .logo {
+  display: block;
+  height: 14px;
+  width: auto;
+}
+.paylogos .logo--applepay {
+  height: 17px;
+}
+.panel--product .chips {
+  margin-top: 12px;
+}
+
+/* partners */
+.trust {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(250, 248, 245, 0.14);
+}
+.trust__kicker {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffa86b;
+}
+.trust__kicker span {
+  font-weight: 500;
+  color: rgba(250, 248, 245, 0.6);
+  margin-inline-start: 6px;
+}
+.trust__logos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+.trust__logos img {
+  display: block;
+  height: 24px;
+  width: auto;
+  opacity: 0.74;
+  transition: opacity 0.3s;
+}
+.trust__logos li:hover img {
+  opacity: 1;
+}
+
+/* in-world pills with channel logos */
+.lbl__in--logo .logo {
+  display: block;
+  height: 15px;
+  width: auto;
+}
+.lbl--tag .lbl__in--logo {
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.96);
+}
+.lbl--tag .lbl__in--logo .logo--gathern {
+  height: 17px;
+}
+.lbl--event .lbl__in--logo .logo {
+  height: 13px;
+}
+.lbl .lbl__in--card {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  white-space: normal;
+  border-radius: 0;
+}
+
+/* cards in Rushd's product language: cream surface, soft border, orange accents */
+.card {
+  width: 248px;
+  padding: 14px 15px 13px;
+  border-radius: 14px;
+  background: #fffdfb;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: 0 0 0 1px rgba(23, 20, 18, 0.07), 0 18px 40px -18px rgba(23, 20, 18, 0.55);
+  text-align: start;
+}
+html[lang='en'] .card {
+  font-family: var(--font-la);
+}
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.card__head .logo {
+  height: 16px;
+  width: auto;
+  display: block;
+}
+.card__label {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.card__brand {
+  font-family: var(--font-la);
+  font-weight: 700;
+  font-size: 11.5px;
+  color: var(--orange-d);
+  letter-spacing: 0.02em;
+}
+.card__pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px 2px;
+  border-radius: 6px;
+}
+.card__pill--ok {
+  background: #e6f5ea;
+  color: #1d7340;
+}
+.card__title {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.card__rows {
+  margin: 0;
+  display: grid;
+  gap: 5px;
+}
+.card__rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card__rows dt {
+  color: var(--muted-2);
+}
+.card__rows dd {
+  margin: 0;
+  font-weight: 600;
+}
+.card__rows .total {
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px dashed rgba(23, 20, 18, 0.14);
+}
+.card__rows .total dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+.card__rows .total dd {
+  font-weight: 800;
+}
+.card .num {
+  font-variant-numeric: tabular-nums;
+}
+.card__foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid rgba(23, 20, 18, 0.07);
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d7340;
+}
+.card__code {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+.card__code span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 46px;
+  border-radius: 9px;
+  background: #f6f2ed;
+  box-shadow: inset 0 0 0 1px rgba(23, 20, 18, 0.07);
+  font-family: var(--font-la);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.card__meta {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.card__photos {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.card__photos img {
+  display: block;
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #ece6de;
+}
+.card__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.card__btn {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px 5px;
+  border-radius: 8px;
+  background: var(--orange-d);
+  color: #fff;
+}
+.card__muted {
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+.card__stamp {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 50px;
+  height: 50px;
+  margin: -4px 0 -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(209, 86, 10, 0.75);
+  box-shadow: inset 0 0 0 3px #fffdfb, inset 0 0 0 4px rgba(209, 86, 10, 0.4);
+  color: var(--orange-d);
+  transform: rotate(-12deg);
+  line-height: 1.1;
+}
+.card__stamp b {
+  font-family: var(--font-la);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.card__stamp i {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.card__payrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(23, 20, 18, 0.07);
+}
+.card__qr {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  fill: var(--ink);
+}
+.card .paylogos {
+  height: auto;
+  padding: 0;
+  margin-top: 6px;
+  box-shadow: none;
+  background: none;
+  gap: 8px;
+}
+.card .paylogos .logo {
+  height: 12px;
+}
+.card .paylogos .logo--applepay {
+  height: 15px;
+}
+
+/* mobile: the app only, compact */
+@media (max-width: 820px) {
+  .panel--product .panel__inner {
+    width: auto;
+  }
+  .is-mobile .panel--product .lede,
+  .is-mobile .panel--product .chips {
+    display: none;
+  }
+  .product {
+    --w: 100%;
+    margin-top: 14px;
+  }
+  .product__stage,
+  .product.is-app .product__stage {
+    aspect-ratio: auto;
+    height: min(31vh, 280px);
+  }
+  .product .iphone,
+  .product.is-app .iphone {
+    height: 100%;
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+    left: auto;
+    transform: none;
+    padding: 4px;
+  }
+  html[dir='ltr'] .product .iphone {
+    left: 0;
+  }
+  .product__zoom,
+  .product.is-app .product__zoom {
+    opacity: 1;
+    inset-inline-start: calc(min(31vh, 280px) * 0.486 + 12px);
+    left: auto;
+    top: auto;
+    bottom: 6px;
+  }
+  .product__bar {
+    margin-top: 10px;
+  }
+  .payline {
+    font-size: 12.5px;
+    margin-top: 12px;
+  }
+  .trust {
+    margin-top: 14px;
+    padding-top: 10px;
+  }
+  .trust__kicker span {
+    display: none;
+  }
+  .trust__logos {
+    gap: 10px 16px;
+  }
+  .trust__logos img {
+    height: 16px;
+  }
+  .card {
+    width: 220px;
+    padding: 11px 12px;
+    font-size: 11.5px;
+  }
+  .card__code span {
+    width: 34px;
+    height: 40px;
+    font-size: 20px;
+  }
+  .card__photos img {
+    height: 46px;
+  }
+  .lbl__in--logo .logo {
+    height: 12px;
+  }
+}
+
+/* labels are positioned in screen space: anchor the pill box from the left in both directions */
+.lbl__in {
+  left: 0;
+}
+
+/* fallback (no GPU): cards sit under the copy */
+.still-card {
+  margin-top: 20px;
+}
+.panel--product .still-card {
+  position: absolute;
+  right: calc(100% + 28px);
+  top: 0;
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .panel--product .still-card {
+    display: none;
+  }
+}

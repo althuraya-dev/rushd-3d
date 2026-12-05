@@ -1,0 +1,105 @@
+/* ---------------------------------------------------------------- r13: bigger screens, no expand button */
+.peek__frame,
+.product__stage {
+  cursor: default;
+}
+.peek__frame:hover {
+  transform: none;
+}
+
+@media (min-width: 821px) {
+  /* chapters that show the product get a wider column; the copy keeps its reading width */
+  .panel__inner:has(.peek, .product) {
+    width: min(720px, 50vw);
+  }
+  .panel__inner:has(.peek, .product) > :not(.peek):not(.product):not(.svc) {
+    max-width: 560px;
+  }
+  .peek {
+    --peek-h: clamp(210px, calc(100vh - 430px), 440px);
+  }
+  .crop {
+    width: min(720px, 50vw, calc(var(--peek-h) * var(--ar)));
+  }
+  .product,
+  .panel--product .product {
+    --w: min(100%, 720px, calc((100vh - 390px) * 1.62));
+  }
+}
+
+/* ---------------------------------------------------------------- r13: partner logos on their own strip */
+.trust {
+  margin-top: 18px;
+  padding: 14px 16px 12px;
+  border-top: 0;
+  border-radius: 12px;
+  background: rgba(23, 20, 18, 0.72);
+  box-shadow: 0 0 0 1px rgba(250, 248, 245, 0.1);
+}
+.trust__logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px 14px;
+  align-items: center;
+}
+.trust__logos li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+}
+.trust__logos img {
+  height: auto;
+  max-height: 26px;
+  max-width: 100%;
+  object-fit: contain;
+}
+/* short windows: the FAQ answers fold tighter so the strip stays on screen */
+@media (min-width: 821px) and (max-height: 780px) {
+  .faq__q {
+    padding-block: 9px;
+  }
+  .trust {
+    margin-top: 12px;
+    padding: 10px 14px 8px;
+  }
+  .trust__logos li {
+    height: 26px;
+  }
+  .trust__logos img {
+    max-height: 20px;
+  }
+}
+@media (max-width: 820px) {
+  .trust {
+    padding: 10px 12px 8px;
+  }
+  .trust__logos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .trust__logos li {
+    height: 24px;
+  }
+  .trust__logos img {
+    max-height: 16px;
+  }
+}
+
+/* English: the wider column grows toward the world, the copy stays in its own lane on the right */
+@media (min-width: 821px) {
+  html[dir='ltr'] .panel__inner:has(.peek, .product) > :not(.peek):not(.product):not(.svc) {
+    margin-inline-start: auto;
+  }
+  html[dir='ltr'] .panel__inner:has(.peek, .product) > .peek,
+  html[dir='ltr'] .panel__inner:has(.peek, .product) > .product {
+    margin-inline-start: auto;
+  }
+  html[dir='ltr'] .peek__frame {
+    margin-inline-start: auto;
+  }
+}
+@media (min-width: 821px) {
+  html[dir='ltr'] .panel__inner:has(.peek) .peek__tabs {
+    justify-content: flex-end;
+  }
+}

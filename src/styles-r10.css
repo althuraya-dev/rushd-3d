@@ -1,0 +1,480 @@
+/* ================================================================== round 10: one card system
+   Every chapter's copy is followed by at most ONE primary card, built from the same tokens:
+   radius, padding, surface, hairline border and shadow. Secondary information (problem -> Rushd,
+   logos, steps) is set as quiet type on the scrim, not as more boxes. */
+
+:root {
+  --card-r: 16px;
+  --card-pad: 16px 18px;
+  --card-bg: rgba(255, 253, 250, 0.96);
+  --card-bd: rgba(23, 20, 18, 0.08);
+  --card-sh: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 28px 56px -30px rgba(23, 20, 18, 0.55), 0 8px 18px -12px rgba(23, 20, 18, 0.2);
+  --card-ink: var(--ink);
+  --card-muted: var(--muted);
+  --card-line: rgba(23, 20, 18, 0.08);
+}
+[data-tone='dark'] {
+  --card-bg: rgba(33, 29, 26, 0.88);
+  --card-bd: rgba(250, 248, 245, 0.12);
+  --card-sh: 0 28px 56px -28px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.2);
+  --card-ink: var(--cream);
+  --card-muted: rgba(250, 248, 245, 0.66);
+  --card-line: rgba(250, 248, 245, 0.1);
+}
+.card-surface,
+.solved,
+.aud,
+.champ,
+.integ,
+.queue,
+.svc__grid,
+.peek__frame {
+  border-radius: var(--card-r);
+  background: var(--card-bg);
+  box-shadow: 0 0 0 1px var(--card-bd), var(--card-sh);
+  color: var(--card-ink);
+}
+[data-tone='dark'] .queue,
+[data-tone='dark'] .svc__grid {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* ---------------------------------------------------------------- problem -> Rushd: a quiet row */
+.pf2 {
+  margin: 14px 0 0;
+  display: grid;
+  gap: 6px;
+  max-width: 50ch;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid rgba(248, 116, 27, 0.55);
+}
+.pf2 > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.pf2 dt {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pf2 dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.pf2__p dt {
+  color: var(--muted-2);
+}
+.pf2__p dd {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(179, 65, 47, 0.5);
+  text-decoration-thickness: 1.5px;
+}
+.pf2__f dt {
+  color: var(--orange-d);
+}
+.pf2__f dd {
+  font-weight: 700;
+  color: var(--ink);
+}
+[data-tone='dark'] .pf2__p dt,
+[data-tone='dark'] .pf2__p dd {
+  color: rgba(250, 248, 245, 0.6);
+}
+[data-tone='dark'] .pf2__f dt {
+  color: #ffa86b;
+}
+[data-tone='dark'] .pf2__f dd {
+  color: var(--cream);
+}
+
+/* ---------------------------------------------------------------- problem: stats as type, Rushd as the card */
+.problem {
+  margin-top: 18px;
+}
+.pains {
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 0;
+}
+.pains li {
+  padding: 0 16px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-inline-start: 1px solid rgba(23, 20, 18, 0.12);
+}
+.pains li:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+.pains b {
+  font-size: 20px;
+}
+.pains span {
+  font-size: 13px;
+  max-width: 11ch;
+}
+.solved {
+  margin-top: 16px;
+  padding: var(--card-pad);
+  border: 0;
+}
+.solved__title {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.solved li {
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------- audience: one card, three rows */
+.aud {
+  margin-top: 18px;
+  gap: 0;
+  padding: 4px 18px;
+}
+.aud li {
+  padding: 14px 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.aud li + li {
+  border-top: 1px solid var(--card-line);
+}
+
+/* ---------------------------------------------------------------- champions: one card, three columns */
+.champ {
+  margin-top: 18px;
+  gap: 0;
+  padding: 16px 6px;
+}
+.champ li {
+  padding: 0 12px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.champ li + li {
+  border-inline-start: 1px solid var(--card-line);
+}
+
+/* ---------------------------------------------------------------- core: the six services in one card */
+.svc {
+  margin-top: 18px;
+}
+.svc__grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  padding: 6px;
+}
+.svc__tile {
+  padding: 12px 12px;
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  color: var(--card-ink);
+}
+.svc__tile strong {
+  font-size: 14.5px;
+}
+.svc__tile span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+.svc__tile.on,
+.svc__tile:hover {
+  background: rgba(248, 116, 27, 0.12);
+  color: var(--card-ink);
+  box-shadow: inset 0 0 0 1px rgba(248, 116, 27, 0.45);
+}
+.svc__tile.on svg,
+.svc__tile:hover svg {
+  color: #ffa86b;
+}
+
+/* ---------------------------------------------------------------- integrations: one card, two labelled rows */
+.integ {
+  margin-top: 18px;
+  padding: var(--card-pad);
+  gap: 14px;
+}
+.integ__k {
+  font-size: 13px;
+  color: var(--muted);
+}
+.integ__logos li,
+.integ__gov li {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(23, 20, 18, 0.09);
+}
+.integ__gov li {
+  border-inline-start: 0;
+}
+.integ__gov span,
+.integ__gov b {
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------------- night: the approval queue is the card */
+.queue {
+  margin-top: 18px;
+  padding: 14px 18px 6px;
+  border-top: 0;
+}
+.queue li:last-child {
+  border-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- screen peeks + product */
+.peek {
+  margin-top: 18px;
+}
+.peek__frame {
+  overflow: hidden;
+}
+.peek__tabs,
+.product__bar {
+  margin-top: 10px;
+}
+.payline {
+  margin-top: 12px;
+  font-size: 13.5px;
+}
+
+/* ---------------------------------------------------------------- journey: a quiet progress line, not ten dots */
+.journey__list {
+  padding: 10px 18px;
+  gap: 5px;
+  align-items: center;
+}
+.journey__list li {
+  padding: 0;
+  gap: 0;
+}
+.journey__list li + li::before {
+  content: none;
+}
+.journey__list .journey__label {
+  display: none;
+}
+.journey__dot {
+  width: 26px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(23, 20, 18, 0.14);
+}
+.journey__list li.now .journey__dot {
+  width: 40px;
+  box-shadow: none;
+}
+.journey {
+  align-items: center;
+  gap: 12px;
+}
+.journey .journey__current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(250, 248, 245, 0.95);
+  box-shadow: 0 10px 40px -18px rgba(23, 20, 18, 0.5);
+}
+.journey .journey__current span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--orange-d);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- mobile */
+@media (max-width: 820px) {
+  :root {
+    --card-r: 14px;
+    --card-pad: 12px 14px;
+  }
+  .pf2 {
+    margin-top: 10px;
+    gap: 4px;
+    padding-inline-start: 10px;
+  }
+  .pf2 dt {
+    font-size: 12px;
+  }
+  .pf2 dd {
+    font-size: 13px;
+  }
+  .pains li {
+    padding: 0 9px;
+  }
+  .pains b {
+    font-size: 16px;
+  }
+  .pains span {
+    font-size: 12px;
+  }
+  .aud {
+    padding: 2px 14px;
+  }
+  .aud li {
+    padding: 10px 0;
+  }
+  .champ {
+    padding: 12px 2px;
+  }
+  .champ li {
+    padding: 0 9px;
+  }
+  .svc__grid {
+    padding: 4px;
+  }
+  .svc__tile {
+    padding: 9px 8px;
+  }
+  .svc__tile strong {
+    font-size: 13px;
+  }
+  .svc__tile span {
+    font-size: 12px;
+  }
+  .queue {
+    padding: 10px 14px 2px;
+  }
+  .journey .journey__current {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+  .journey__dot {
+    width: 14px;
+  }
+  .journey__list li.now .journey__dot {
+    width: 22px;
+  }
+}
+
+/* screen crops: a calm skeleton until the HD capture has decoded (never an empty white box) */
+.crop img {
+  transition: opacity 0.4s var(--ease);
+}
+.crop:not(.is-ready) img {
+  opacity: 0;
+}
+.crop:not(.is-ready)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#ece7df, #ece7df) 8% 14% / 34% 7% no-repeat,
+    linear-gradient(#f1ede7, #f1ede7) 8% 30% / 84% 18% no-repeat,
+    linear-gradient(#f1ede7, #f1ede7) 8% 58% / 40% 22% no-repeat,
+    linear-gradient(#f1ede7, #f1ede7) 92% 58% / 40% 22% no-repeat,
+    #faf8f5;
+  animation: crop-wait 1.4s ease-in-out infinite alternate;
+}
+@keyframes crop-wait {
+  to {
+    opacity: 0.6;
+  }
+}
+
+/* mobile: the copy column sits on a denser scrim so quiet rows (problem -> Rushd, stats) stay legible
+   over bright sky and lit facades */
+@media (max-width: 820px) {
+  .panel__scrim,
+  .panel--center .panel__scrim {
+    height: 80vh;
+  }
+  [data-tone='light'] .panel__scrim {
+    background: linear-gradient(to top, rgba(250, 248, 245, 0.96) 0%, rgba(250, 248, 245, 0.88) 45%, rgba(250, 248, 245, 0.55) 70%, rgba(250, 248, 245, 0) 92%);
+  }
+  [data-tone='dark'] .panel__scrim,
+  .panel--center .panel__scrim {
+    background: linear-gradient(to top, rgba(23, 20, 18, 0.95) 0%, rgba(23, 20, 18, 0.86) 45%, rgba(23, 20, 18, 0.5) 70%, rgba(23, 20, 18, 0) 92%);
+  }
+}
+
+/* the problem -> Rushd row sits on its own quiet backing: a flat, borderless tint (no shadow, so the
+   chapter's primary card still leads) that keeps it legible over bright aerials and lit facades */
+.pf2 {
+  padding: 10px 14px 10px 12px;
+  border-radius: 12px;
+  border-inline-start-width: 3px;
+}
+html[dir='rtl'] .pf2 {
+  padding: 10px 12px 10px 14px;
+}
+[data-tone='light'] .pf2 {
+  background: rgba(250, 248, 245, 0.9);
+  box-shadow: 0 0 0 1px rgba(23, 20, 18, 0.05);
+}
+[data-tone='light'] .pf2__p dd {
+  color: var(--ink-2);
+  opacity: 0.78;
+}
+[data-tone='dark'] .pf2 {
+  background: rgba(23, 20, 18, 0.72);
+  box-shadow: 0 0 0 1px rgba(250, 248, 245, 0.08);
+}
+@media (max-width: 820px) {
+  .pf2 {
+    padding: 8px 11px 8px 10px;
+  }
+}
+
+/* direct-to-canvas desktop path: the lens vignette is a CSS overlay instead of a post pass */
+.gl-lite .stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 85% 85% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+/* first paint: the hero still sits over the (still compiling) canvas, then dissolves into the live world */
+.poster--live {
+  z-index: 1;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.poster--live.is-out {
+  opacity: 0;
+  pointer-events: none;
+}
+[data-tone='light'] .pains li {
+  text-shadow: 0 0 10px rgba(250, 248, 245, 1), 0 0 3px rgba(250, 248, 245, 1);
+}
+
+/* when a panel overflows, the secondary rows go first and the chapter's primary card stays */
+.panel.is-tight .peek,
+.panel.is-tight .product {
+  display: block;
+}
+.panel.is-tight .pf2,
+.panel.is-tight .payline {
+  display: none;
+}
+.panel.is-tighter .lede {
+  display: none;
+}
+.panel.is-tightest .peek,
+.panel.is-tightest .product {
+  display: none;
+}
+
+/* lite 3D mode (software WebGL): no backdrop blur over the live canvas - it is re-blurred on the CPU
+   every frame; the cards keep their solid tinted backgrounds */
+.gl-soft * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

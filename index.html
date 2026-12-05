@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAF8F5" />
+    <title>رشد — البيئة التشغيلية الرقمية لسوق الضيافة</title>
+    <meta name="description" content="رشد: شغّل ضيافتك كلها من مكان واحد. الحجوزات والمدفوعات والتشغيل والامتثال في بيئة تشغيلية واحدة." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+      <link rel="preload" as="image" href="/posters/hero.jpg" media="(min-width: 821px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/posters/m-hero.jpg" media="(max-width: 820px)" fetchpriority="high" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <style>#boot{position:fixed;inset:0;z-index:9;background:#171412 url(/posters/hero.jpg) center/cover no-repeat}@media (max-width:820px){#boot{background-image:url(/posters/m-hero.jpg)}}</style>
+    <!-- first paint without JavaScript: the pre-rendered hero still of the same 3D world -->
+    <div id="boot"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

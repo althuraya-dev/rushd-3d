@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "rushd-3d", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "5179", "--strictPort", "--host", "127.0.0.1"], "port": 5179 }
+  ]
+}
