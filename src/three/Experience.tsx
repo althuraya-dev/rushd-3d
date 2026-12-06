@@ -1,9 +1,11 @@
 import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { Bloom, EffectComposer, HueSaturation, Noise, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { N8AOPostPass } from 'n8ao'
+import { Grade } from './grade'
 import { ToneMappingMode } from 'postprocessing'
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ACESFilmicToneMapping, DirectionalLight, Group, Object3D, PCFShadowMap, Quaternion, SRGBColorSpace, Vector2, Vector3, WebGLRenderTarget } from 'three'
+import { ACESFilmicToneMapping, Color, DirectionalLight, Group, Object3D, PCFShadowMap, Quaternion, SRGBColorSpace, Vector2, Vector3, WebGLRenderTarget } from 'three'
 import { CH } from '../core/chapters'
 import { smoothstep, window4 } from '../core/math'
 import { emit, state } from '../core/store'
@@ -366,19 +368,52 @@ function SoftRender() {
 }
 const DEBUG = typeof window !== 'undefined' && /[?&]debug/.test(window.location.search)
 
-function Effects({ tier }: { tier: number }) {
+/** ambient occlusion: the contact darkening in corners, under ledges and between objects that a
+ *  real photograph has (half resolution, depth-aware upsampled). `?noao` turns it off for A/B */
+const NOAO = typeof window !== 'undefined' && /[?&]noao/.test(window.location.search)
+function AO() {
+  const scene = useThree((s) => s.scene)
+  const camera = useThree((s) => s.camera)
+  const pass = useMemo(() => {
+    const p = new N8AOPostPass(scene, camera, 1, 1)
+    Object.assign(p.configuration, {
+      aoSamples: 10,
+      denoiseSamples: 6,
+      denoiseRadius: 10,
+      aoRadius: 1.6,
+      distanceFalloff: 0.9,
+      intensity: 2.4,
+      color: new Color('#2b1f15'),
+      halfRes: false,
+    })
+    return p
+  }, [scene, camera])
+  useEffect(() => () => pass.dispose?.(), [pass])
+  return <primitive object={pass} />
+}
+
+function Effects({ tier, ao }: { tier: number; ao: boolean }) {
+  const msaa = /[?&]msaa0/.test(location.search) ? 0 : /[?&]msaa2/.test(location.search) ? 2 : tier >= 2 ? 4 : 0
   const fx = [
+    ...(ao ? [<AO key="ao" />] : []),
+    // the AO composite (and tier 1 without MSAA) leaves stair-stepped edges: SMAA smooths them
+    ...(ao || msaa === 0 ? [<SMAA key="smaa" />] : []),
     <Bloom key="bloom" mipmapBlur levels={5} luminanceThreshold={1.0} luminanceSmoothing={0.2} intensity={0.65} radius={0.72} />,
     <ToneMapping key="tm" mode={ToneMappingMode.ACES_FILMIC} />,
+    // photographic grade: a touch more contrast and colour depth than the flat render gives
+    <Grade key="grade" amount={0.2} />,
+    <HueSaturation key="hs" saturation={0.07} />,
     <Vignette key="vig" offset={0.32} darkness={0.42} />,
+    // a whisper of sensor grain: breaks the too-clean CG gradients the way a real photo does
+    <Noise key="grain" premultiply opacity={0.12} />,
   ]
   return (
     <EffectComposer
-      key={tier}
+      key={tier + (ao ? 'a' : '')}
       ref={(c: unknown) => {
         loop.composer = c
       }}
-      multisampling={/[?&]msaa0/.test(location.search) ? 0 : /[?&]msaa2/.test(location.search) ? 2 : tier >= 2 ? 4 : 0}
+      multisampling={msaa}
       enableNormalPass={false}
     >
       {fx}
@@ -388,6 +423,10 @@ function Effects({ tier }: { tier: number }) {
 
 export function Experience() {
   const [tier, setTier] = useState(state.tier)
+  // ambient occlusion is the first thing a struggling GPU gives up, before any sharpness
+  const [ao, setAo] = useState(!NOAO && state.tier >= 2)
+  const aoRef = useRef(ao)
+  aoRef.current = ao
   const [frameloop, setFrameloop] = useState<'never' | 'always'>(state.loaded ? 'always' : 'never')
   loop.start = () => setFrameloop('always')
   const dprQ = /[?&]dpr=([\d.]+)/.exec(window.location.search)
@@ -435,6 +474,10 @@ export function Experience() {
         bounds={() => (SOFT ? [16, 32] : state.mobile ? [38, 58] : [32, 50])}
         flipflops={3}
         onDecline={() => {
+          if (aoRef.current) {
+            setAo(false)
+            return
+          }
           // weak GPUs first trade a little 3D sharpness (down to 0.75 of a CSS pixel; the UI stays crisp),
           // and only then the multisampling
           const floor = SOFT ? Math.max(0.25, SOFT_DPR - 0.15) : state.mobile ? 1 : 0.75
@@ -459,7 +502,7 @@ export function Experience() {
       </Suspense>
       <LabelProjector />
       {SOFT && !/[?&]nosoftrt/.test(location.search) && <SoftRender />}
-      {POST && !/nofx/.test(location.search) && <Effects tier={tier} />}
+      {POST && !/nofx/.test(location.search) && <Effects tier={tier} ao={ao && tier >= 2} />}
     </Canvas>
   )
 }

@@ -6,6 +6,7 @@ import { CH } from '../core/chapters'
 import { clamp, lerp, window4 } from '../core/math'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { GeoBuilder } from './geom'
+import { drapeGeometry } from './drape'
 import { B, CORRIDOR, UNIT12 } from './layout'
 import type { Mats } from './materials'
 import { lockScreen, plaque, tvScreen, whenFontsReady } from './screens'
@@ -104,7 +105,20 @@ function buildShell() {
 export function Unit({ m }: { m: Mats }) {
   const v = useVersion()
   const g = useMemo(buildShell, [])
-  const duvetGeo = useMemo(() => new RoundedBoxGeometry(1.55, 0.1, 2.04, 3, 0.045), [])
+  // draped bedding: the duvet folded back from the pillows, rolling over the sides and the foot
+  const duvetGeo = useMemo(() => drapeGeometry(1.5, 0.97, 0.27, { radius: 0.075, wrinkle: 0.011, seed: 2 }), [])
+  const runnerGeo = useMemo(() => drapeGeometry(0.42, 0.995, 0.2, { radius: 0.08, wrinkle: 0.006, seed: 5, nx: 20 }), [])
+  const duvetMat = useMemo(() => {
+    const c = m.linen.clone()
+    c.side = DoubleSide
+    return c
+  }, [m])
+  const runnerMat = useMemo(() => {
+    const c = m.sofa.clone()
+    c.side = DoubleSide
+    c.color.set('#8c7663')
+    return c
+  }, [m])
   const tv = useMemo(tvScreen, [])
   const lock = useMemo(lockScreen, [])
   const plate = useMemo(() => plaque('١٢'), [])
@@ -153,9 +167,10 @@ export function Unit({ m }: { m: Mats }) {
     ledMat.color.set(led).multiplyScalar(st.lockLed === 'off' ? 1 : 2.5)
     if (duvet.current) {
       const mess = st.bedMessy
-      duvet.current.rotation.y = mess * 0.12
-      duvet.current.position.x = X0 + 1.45 + mess * 0.15
-      duvet.current.scale.set(1 - mess * 0.12, 1 + mess * 0.6, 1 - mess * 0.05)
+      // slept-in: the duvet is pushed down toward the foot and bunches up a little
+      duvet.current.rotation.y = mess * 0.025
+      duvet.current.position.x = X0 + 0.74 + mess * 0.3
+      duvet.current.scale.set(1 - mess * 0.22, 1 + mess * 0.35, 1)
     }
     if (suitcase.current) {
       suitcase.current.visible = st.suitcase > 0.02
@@ -201,10 +216,9 @@ export function Unit({ m }: { m: Mats }) {
       />
       <Plant m={m} x={X0 + 0.42} y={Y + 0.02} z={4.78} s={1.1} />
       {/* duvet (rumples during the stay) */}
-      <mesh ref={duvet} material={m.linen} position={[X0 + 1.45, Y + 0.64, 6.6]} geometry={duvetGeo} />
-      <mesh material={m.ink} position={[X0 + 1.95, Y + 0.72, 6.6]}>
-        <boxGeometry args={[0.45, 0.04, 2.06]} />
-      </mesh>
+      <mesh ref={duvet} material={duvetMat} position={[X0 + 0.74, Y + 0.645, 6.6]} geometry={duvetGeo} castShadow receiveShadow />
+      {/* bed runner across the foot */}
+      <mesh material={runnerMat} position={[X0 + 1.78, Y + 0.668, 6.6]} geometry={runnerGeo} receiveShadow />
       {/* bedside lamps */}
       {[5.3, 7.9].map((z) => (
         <group key={z} position={[X0 + 0.35, Y + 0.5, z]}>
