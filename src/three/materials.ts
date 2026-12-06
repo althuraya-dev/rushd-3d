@@ -390,7 +390,7 @@ export function getMats(t: Textures): Mats {
   addWind(frond, 0.012, 4.0, 'wind-frond')
   const grass = new MeshStandardMaterial({ map: t.grass, alphaTest: 0.4, alphaToCoverage: !R8FX, side: DoubleSide, roughness: 0.9, color: '#d9dcc2' })
   addWind(grass, 0.08, 0.05, 'wind-grass')
-  const trunk = new MeshStandardMaterial({ map: t.trunk, roughness: 0.95, color: '#f6ece0' })
+  const trunk = new MeshStandardMaterial({ map: t.trunk, normalMap: t.trunkNormal, normalScale: n(1.1), roughness: 0.95, color: '#f2e6d8' })
   const rock = new MeshStandardMaterial({ map: t.travColor, normalMap: t.sandNormal, normalScale: n(1.5), roughness: 0.95, color: '#c9b49a', flatShading: true })
 
   const city = new MeshStandardMaterial({ map: t.cityColor, emissiveMap: t.cityEmissive, emissive: new Color('#ffffff'), emissiveIntensity: 0, roughness: 0.85, color: '#efe2cf' })

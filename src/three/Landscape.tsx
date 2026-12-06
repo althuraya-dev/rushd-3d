@@ -184,7 +184,7 @@ export function Landscape({ m, tex }: { m: Mats; tex: Textures }) {
     // three trunk variants
     const variants = [8, 9.5, 11].map((h) => {
       const t = palmTrunk(h, 0.35)
-      return { trunk: t.geo, crown: palmCrown(t.top, mobile ? 14 : 26), h }
+      return { trunk: t.geo, crown: palmCrown(t.top, state.soft ? 18 : mobile ? 24 : 42, state.soft ? 6 : mobile ? 8 : 12), h }
     })
     const groups = variants.map(() => [] as Inst[])
     list.forEach(([x, z, h, lean], i) => {

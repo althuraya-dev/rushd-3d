@@ -26,11 +26,12 @@ export const FILES = {
   asphalt: 'asphalt_color.jpg',
   cityColor: 'city_color.jpg',
   cityEmissive: 'city_emissive.jpg',
-  frond: 'frond.png',
+  frond: 'frond.webp',
   leaves: 'leaves.png',
   olive: 'olive_leaves.png',
   grass: 'grass.png',
   trunk: 'trunk_color.jpg',
+  trunkNormal: 'trunk_normal.jpg',
   logo: 'logo_white.png',
   logoMark: 'logo_mark_white.png',
 } as const
